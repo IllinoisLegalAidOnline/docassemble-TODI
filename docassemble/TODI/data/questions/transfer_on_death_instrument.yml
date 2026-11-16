@@ -205,7 +205,7 @@ code: |
     name_is_or_names_are = "names are"
     TAX_WORD = "TAXPAYERS"
     after_both_death = "the death of both owners"
-    after_one_death = "the second owner dies"
+    after_one_death = "the second owner's death"
     i_and_other = "the other owner and I"
     either_owner = "either owner"
     multiple_must_sign = "Both owners must sign"
@@ -325,7 +325,7 @@ subquestion: |
 
   * Your Property Index Number ("PIN"), which should be on your deed, your property tax bill, and other documents recorded against the property. You can obtain the PIN from your County Clerk's Office, Assessor's Office, and sometimes at your county's website. It is sometimes called a "Property Account Number (PAN)," a "parcel number," or a "permanent index number."
 
-  * The legal description of the property. You can find this in the property deed or other documents recorded against the property. If you do not have these, you can find them at the office of County Recorder of Deeds or their website. For example, in St. Clair County, you would go to the Recorder of Deeds website and search for your deed using your PIN. You could then view an image of the deed which contains the legal description. 
+  * The legal description of the property. You can find this in the property deed or other documents recorded against the property. If you do not have these, you can find them at the office of the County Recorder of Deeds or their website. For example, in St. Clair County, you would go to the Recorder of Deeds website and search for your deed using your PIN. You could then view an image of the deed which contains the legal description. 
 
   ${collapse_template(bonus_info)}
 
@@ -430,7 +430,7 @@ field: users[0].marital_status
 choices:
   - Single
   - Married
-  - Legally separated by a judge: Legally separated by a judge
+  - Legally separated by a judge: Separated
     help: |
       A legal separation is a court-ordered arrangement for a married couple to live separately and separate their assets. If you live apart from your spouse but were not separated by a judge, you are still considered married.
   - Divorced
@@ -441,7 +441,7 @@ continue button field: married_note
 question: |
   Note about property for married people
 subquestion: |
-  If your spouse outlives you they may be able to stop your TODI, even if you have been separated for a long time. If they stop the TODI, your spouse will receive a share of the property. 
+  If your spouse outlives you, they may be able to stop your TODI even if you have been separated for a long time. If they stop the TODI, your spouse will receive a share of the property. 
   
   To learn more, see ILAO's articles:
   
@@ -454,7 +454,7 @@ continue button field: joint_married_note
 question: |
   Note about property for married people
 subquestion: |
-  If ${joint_owner.name_full()}'s spouse outlives them their spouse may be able to stop the TODI, even if they have been separated for a long time. If they stop the TODI, they will receive a share of the property.
+  If ${joint_owner.name_full()}'s spouse outlives them, their spouse may be able to stop the TODI even if they have been separated for a long time. If they stop the TODI, they will receive a share of the property.
   
   To learn more, see ILAO's articles:
   
@@ -680,7 +680,7 @@ subquestion: |
   % if shared_owners_type == "Tenancy by the entirety":
   If you and your spouse make a TODI together, you must agree on the answers to all of the questions in this interview. If you do not agree, do not make a shared TODI.
   
-  A TODI does not bind a joint owner. If one of the two of you passes away, the other can revoke the TODI or sell the property while they are still alive. This is because the last living joint tenant owner of a property owns that property in full.
+  A TODI does not bind a spouse. If one of the two of you passes away, the other can revoke the TODI or sell the property while they are still alive. This is because the last living owner of a property owns that property in full.
   
   You will both need to sign the TODI in the presence of witnesses.
   
@@ -802,7 +802,7 @@ field: joint_owner.marital_status_ask
 choices:
   - Single
   - Married
-  - Legally separated by a judge: Legally separated by a judge
+  - Legally separated by a judge: Separated
     help: |
       A legal separation is a court-ordered arrangement for a married couple to live separately and separate their assets. If ${joint_owner.name_full()} lives apart from their spouse but they were not separated by a judge, they are still considered married.
   - Divorced
@@ -1472,6 +1472,7 @@ question: |
   Do you know who will be your second witness?
 subquestion: |
   You will need to have two witnesses sign the TODI with you in front of a notary public. You don't need to know who your witnesses will be right now, but you will need to add their names and addresses later.
+  
   % if first_witness_known == True:
   You said ${witnesses[0].name_full() } will be your other witness. Your beneficiaries cannot serve as witnesses.
   % else:
@@ -1575,7 +1576,7 @@ event: get_docs_screen
 question: |
   Download
 subquestion: |
-  Your form is ready. View and download your form below. Click **Make changes** to fix any mistakes.
+  Your forms are ready. View and download your forms below. Click **Make changes** to fix any mistakes.
   
   Read the instructions to learn what to do next.
 
@@ -1729,7 +1730,7 @@ review:
     show if: joint_todi_check
   - Edit: joint_owner.address.address
     button: |
-      **${joint_owner.full(middle='full')}'s address:**
+      **${joint_owner.name_full()}'s address:**
       ${joint_owner.address.on_one_line(bare=True)}, ${end_in_county(joint_owner.address.county)}
     show if: joint_todi_check
   - Edit: joint_owner.include_phone
