@@ -492,15 +492,15 @@ content: |
 generic object: ALAddress
 code: |  
   if x.state == "IL":
-    found_county_yet = False
+    county_found = False
     for entry in il_county_list:
       if x.county.lower().endswith(" county"):
         if x.county.lower()[0:-7] == entry.lower():
-          found_county_yet = True
+          county_found = True
       else:
         if x.county.lower() == entry.lower():
-          found_county_yet = True
-    if not found_county_yet:
+          county_found = True
+    if not county_found:
       corrected_county
       x.county = corrected_county
   x.confirm_county = True
@@ -512,10 +512,18 @@ question: |
   What county is the property in?
 subquestion: |
   We could not find the county for ${ todi_property.on_one_line(bare=True) } in the list of Illinois counties, but you can select it here.
+
+  ${ collapse_template(county_lookup_help) }  
 fields:
   - County: corrected_county
     code: |
       il_county_list
+---
+template: county_lookup_help
+subject: |
+  **How do I look up the county?**
+content: |  
+  You can use this [**City-to-County Finder**](https://www.statsamerica.org/CityCountyFinder/) to find the county.
 ---
 id: property pin
 question: |
@@ -1613,8 +1621,8 @@ content: |
   [**Illinois Legal Aid Online**](https://www.illinoislegalaid.org)
 ---
 objects:
-  - al_user_bundle: ALDocumentBundle.using(elements=[instructions, todi, notice], filename="transfer_on_death_instrument", title="All forms", enabled=True)
-  - al_court_bundle: ALDocumentBundle.using(elements=[instructions, todi, notice], filename="transfer_on_death_instrument", title="All forms", enabled=True)
+  - al_user_bundle: ALDocumentBundle.using(elements=[instructions, todi, notice], filename="todi_forms.pdf", title="All forms", enabled=True)
+  - al_court_bundle: ALDocumentBundle.using(elements=[instructions, todi, notice], filename="todi_forms.pdf", title="All forms", enabled=True)
 ---
 attachment:
   - name: todi
