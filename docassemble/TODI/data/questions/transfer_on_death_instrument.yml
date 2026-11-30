@@ -1840,7 +1840,7 @@ table: beneficiaries.table
 rows: beneficiaries
 columns:
   - Name: |
-      row_item.name_full() if defined("row_item.name.first") else ""
+      row_item.name_full() if hasattr(row_item.name, "first") else ""
   - Address, phone number, relationship, share, and successor: |
       action_button_html(url_action(row_item.attr_name("review_beneficiary")), label="Edit", icon="pencil-alt")
 delete buttons: True
